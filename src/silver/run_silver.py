@@ -116,7 +116,12 @@ def run_silver(
                 .withColumn("symbol", F.lit(sym))
                 .withColumn(
                     "event_timestamp",
-                    F.to_timestamp(F.from_unixtime(F.col("timestamp_ms") / F.lit(1000.0))),
+                    F.when(
+                        F.col("timestamp_ms").cast("long") >= F.lit(10**14),
+                        F.timestamp_micros(F.col("timestamp_ms").cast("long")),
+                    ).otherwise(
+                        F.to_timestamp(F.from_unixtime(F.col("timestamp_ms").cast("double") / F.lit(1000.0)))
+                    ),
                 )
                 .withColumn("trade_date", F.date_format(F.col("event_timestamp"), "yyyy-MM-dd"))
             )
