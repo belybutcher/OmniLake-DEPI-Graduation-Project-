@@ -36,11 +36,14 @@ def build_ohlcv(
     if interval not in INTERVAL_TO_SECONDS:
         raise ValueError(f"Unsupported interval: {interval}")
 
-    silver_path = str(Path(silver_base_path) / symbol)
-    df_silver = (
-        spark.read.parquet(silver_path)
-        .filter(F.col("trade_date") == F.lit(target_date))
-    )
+    silver_root = Path(silver_base_path)
+    has_hive_partitions = any(p.name.startswith("symbol=") for p in silver_root.iterdir()) if silver_root.exists() else False
+    read_path = str(silver_root) if has_hive_partitions else str(silver_root / symbol)
+
+    df_silver = spark.read.parquet(read_path)
+    if "symbol" in df_silver.columns and symbol:
+        df_silver = df_silver.filter(F.col("symbol") == F.lit(symbol))
+    df_silver = df_silver.filter(F.col("trade_date") == F.lit(target_date))
 
     if "trade_timestamp" in df_silver.columns:
         ts_col = F.col("trade_timestamp").cast("timestamp")
