@@ -45,12 +45,19 @@ def build_ohlcv(
         df_silver = df_silver.filter(F.col("symbol") == F.lit(symbol))
     df_silver = df_silver.filter(F.col("trade_date") == F.lit(target_date))
 
-    if "trade_timestamp" in df_silver.columns:
+    if "event_timestamp" in df_silver.columns:
+        ts_col = F.col("event_timestamp").cast("timestamp")
+    elif "trade_timestamp" in df_silver.columns:
         ts_col = F.col("trade_timestamp").cast("timestamp")
     elif "timestamp_ms" in df_silver.columns:
-        ts_col = (F.col("timestamp_ms").cast("double") / F.lit(1000.0)).cast("timestamp")
+        ts_long = F.col("timestamp_ms").cast("long")
+        ts_col = F.when(ts_long >= F.lit(10**14), F.timestamp_micros(ts_long)).otherwise(
+            (ts_long.cast("double") / F.lit(1000.0)).cast("timestamp")
+        )
     else:
-        raise ValueError("Silver DataFrame must contain 'trade_timestamp' or 'timestamp_ms'.")
+        raise ValueError(
+            "Silver DataFrame must contain 'event_timestamp', 'trade_timestamp', or 'timestamp_ms'."
+        )
 
     df_with_ts = (
         df_silver.withColumn("_ts", ts_col)
