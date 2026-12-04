@@ -52,5 +52,5 @@ gold_aggregations:
 spark:
   app_name: "OmniLake-Market-Microstructure"
   master: "local[*]"
-  shuffle_partitions: 8
-  driver_memory: "4g"
+  shuffle_partitions: 4
+  driver_memory: "1g"
