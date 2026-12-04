@@ -80,9 +80,8 @@ x-airflow-common:
     # The following line can be used to set a custom config file, stored in the local config folder
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
   volumes:
-    - D:/python/pythonworkspace/Python_Labs/dags:/opt/airflow/dags
-    - D:/OmniLake-DEPI-Graduation-Project-/dags:/opt/airflow/dags/omnilake
-    - D:/OmniLake-DEPI-Graduation-Project-:/opt/omnilake
+    - /home/belal/OmniLake-DEPI-Graduation-Project-/dags:/opt/airflow/dags
+    - /home/belal/OmniLake-DEPI-Graduation-Project-:/opt/omnilake
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
