@@ -172,3 +172,8 @@ docker compose down
 ├── docker-compose.yaml         # Core orchestration stack (Airflow, Postgres, Redis)
 ├── spark_manager.py            # SparkSession helper configuration
 └── README.md
+
+
+
+<img width="2688" height="1512" alt="Depifinalinfo" src="https://github.com/user-attachments/assets/c166abfe-5bd7-4d41-819e-0c72e15e7c2f" />
+
