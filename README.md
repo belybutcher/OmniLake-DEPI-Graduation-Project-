@@ -161,19 +161,17 @@ Get-ChildItem -Path "data_lake\silver","data_lake\gold" -Recurse -Filter "*.parq
 docker compose down
 ```
 
-## Repository Structure
-
+├── bi_exports/                 # Downloaded analyst-ready CSV deliverables (bi_exports/ready/)
 ├── config/                     # Pipeline and runtime configuration files
 ├── dags/                       # Airflow DAG definitions (including omnilake_pipeline)
+├── data_lake/                  # Local Medallion & streaming Parquet layers (silver, gold, streaming)
 ├── gold/                       # Gold-layer PySpark transformations (OHLCV, daily summary, dimensions)
-├── notebooks/                  # Exploratory and ingestion/transformation notebooks
-├── src/                        # Core pipeline modules and utilities (including Silver runner)
+├── notebooks/                  # Exploratory, Databricks, Unity Catalog & MLflow notebooks
+├── src/                        # Core pipeline modules and utilities (Silver runner & streaming scripts)
 ├── Dockerfile                  # Custom Airflow/Spark image definition
 ├── docker-compose.yaml         # Core orchestration stack (Airflow, Postgres, Redis)
 ├── spark_manager.py            # SparkSession helper configuration
 └── README.md
-
-
 
 <img width="2688" height="1512" alt="Depifinalinfo" src="https://github.com/user-attachments/assets/c166abfe-5bd7-4d41-819e-0c72e15e7c2f" />
 
